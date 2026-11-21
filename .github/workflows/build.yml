@@ -1,0 +1,30 @@
+
+name: Build Wii U Media Player
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitppc:20261102
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Configure Wii U project
+        run: |
+          /opt/devkitpro/portlibs/wiiu/bin/powerpc-eabi-cmake -S . -B build
+
+      - name: Compile RPX
+        run: |
+          cmake --build build --parallel 2
+
+      - name: Save compiled application
+        uses: actions/upload-artifact@v4
+        with:
+          name: wiiu-media-player
+          path: build/*.rpx
+          if-no-files-found: error
