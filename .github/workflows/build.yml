@@ -1,0 +1,30 @@
+
+name: Build Wii U Media Player
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Compile Wii U application
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/project" \
+            -w /project \
+            devkitpro/devkitppc:20261102 \
+            bash -lc 'make'
+
+      - name: Save compiled application
+        uses: actions/upload-artifact@v4
+        with:
+          name: wiiu-media-player
+          path: |
+            **/*.rpx
+            **/*.wuhb
+          if-no-files-found: error
