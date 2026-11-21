@@ -1,0 +1,22 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <wut.h>
+
+int main(int argc, char **argv)
+{
+    WHBProcInit();
+
+    WHBGfxInit();
+
+    while (WHBProcIsRunning()) {
+        WHBGfxBeginRender();
+        WHBGfxClearColor(0.85f, 0.95f, 1.0f, 1.0f);
+        WHBGfxFinishRender();
+    }
+
+    WHBGfxShutdown();
+    WHBProcShutdown();
+
+    return 0;
+}
